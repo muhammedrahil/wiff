@@ -1,0 +1,743 @@
+/*
+ * Customize page, laid out as the client's "Product page" design: brand bar,
+ * a large preview with thumbnails, and the buying panel on the right.
+ * The preview shows the three slide designs from the "product page images" PDF.
+ * Each slide is a 980 × 1226 artboard; positions are percentages of it and sizes
+ * use container units (cqw), so the slides scale on any screen. Text uses
+ * Plus Jakarta Sans in place of the PDF's licensed Gilroy.
+ */
+
+.page {
+  display: flow-root;
+  min-height: 100%;
+  padding: 0 0 clamp(2rem, 4vw, 3.5rem);
+  background: #e6fbff;
+  color: #0b1b4d;
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+.brandBar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: clamp(4rem, 7vw, 6.5rem);
+  background: #3e61e1;
+}
+
+.backLink {
+  position: absolute;
+  left: clamp(1rem, 3vw, 2.5rem);
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 600;
+  font-size: clamp(0.9rem, 1.2vw, 1rem);
+  text-decoration: none;
+}
+
+.backLink:hover,
+.backLink:focus-visible {
+  background: rgb(255 255 255 / 0.15);
+}
+
+.brandLogo {
+  width: clamp(6rem, 9vw, 9rem);
+  height: auto;
+}
+
+.shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  width: min(100% - 2rem, 90rem);
+  margin: clamp(1.5rem, 4vw, 3rem) auto 0;
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+  box-sizing: border-box;
+  border-radius: clamp(1.75rem, 4vw, 3.5rem);
+  background: #fff;
+  box-shadow: 0 1.5rem 3rem rgb(62 97 225 / 0.12);
+}
+
+@media (max-width: 900px) {
+  .shell {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Preview */
+
+.gallery {
+  display: grid;
+  gap: 1.25rem;
+  align-content: start;
+  min-width: 0;
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  container-type: size;
+  aspect-ratio: 1065 / 842;
+  width: 100%;
+  border-radius: clamp(2rem, 5.5vw, 4.5rem);
+  background: #e6fbff;
+  overflow: hidden;
+}
+
+.stageDragging {
+  outline: 3px dashed #3e61e1;
+  outline-offset: -12px;
+}
+
+.slide {
+  position: relative;
+  container-type: inline-size;
+  width: auto;
+  height: 88%;
+  max-width: 100%;
+  aspect-ratio: 980 / 1226;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  color: #fff;
+  box-shadow: 0 1.25rem 2.5rem rgb(11 27 77 / 0.18);
+}
+
+.slideOne {
+  background: linear-gradient(
+    180deg,
+    #3f60e1 0%,
+    #3f60e1 18%,
+    #7cc39a 38%,
+    #a1e495 50%,
+    #b6dbc4 74%,
+    #c9d9e8 100%
+  );
+}
+
+.slideTwo {
+  background: linear-gradient(
+    170deg,
+    #c5f5cc 0%,
+    #86cfa8 18%,
+    #5f9fc0 36%,
+    #4469dc 62%,
+    #3e61e1 100%
+  );
+}
+
+.slideThree {
+  background: linear-gradient(
+    170deg,
+    #c5f1d0 0%,
+    #8fd5a3 14%,
+    #6a9fbc 30%,
+    #4a78d6 50%,
+    #3f60e1 72%,
+    #3b4ae5 100%
+  );
+}
+
+.galleryRow {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr) 2.75rem;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.navArrow {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 2px solid #8fd0d6;
+  border-radius: 50%;
+  background: #fff;
+  color: #3e61e1;
+  cursor: pointer;
+}
+
+.navArrow svg {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+
+.thumbs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  width: min(100%, 24rem);
+  justify-self: center;
+}
+
+.thumb {
+  aspect-ratio: 1;
+  width: 100%;
+  padding: 0;
+  border: 1px solid #6cc5c9;
+  border-radius: 1.75rem;
+  background: #e6fbff;
+  cursor: pointer;
+}
+
+.thumbActive {
+  border: 2.5px solid #3e61e1;
+}
+
+/* Slide 1: upload and freshener preview */
+
+.logo {
+  position: absolute;
+  left: 5%;
+  top: 4.5%;
+  width: 17%;
+  height: auto;
+}
+
+.slideTitle {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 15.5%;
+  margin: 0;
+  text-align: center;
+  font-size: 6.6cqw;
+  font-weight: 800;
+  line-height: 1.22;
+  text-transform: uppercase;
+}
+
+.uploadZone {
+  position: absolute;
+  overflow: hidden;
+  border: 0.35cqw dashed #fff;
+  border-radius: 46% 46% 34% 34% / 34% 34% 26% 26%;
+  background: rgb(255 255 255 / 0.08);
+}
+
+.uploadPrompt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.8cqw;
+  width: 100%;
+  height: 100%;
+  padding: 4cqw;
+  box-sizing: border-box;
+  text-align: center;
+  cursor: pointer;
+}
+
+.uploadTitle {
+  font-size: 4.4cqw;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.uploadHint {
+  font-size: 2.5cqw;
+  opacity: 0.9;
+}
+
+.uploadButton {
+  display: inline-flex;
+  align-items: center;
+  min-height: 7cqw;
+  padding: 0 4cqw;
+  border-radius: 999px;
+  background: #fff;
+  color: #280f91;
+  font-size: 3cqw;
+  font-weight: 700;
+}
+
+.uploadedPhoto {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.arrow {
+  position: absolute;
+  left: 47%;
+  top: 44%;
+  width: 17%;
+  height: auto;
+}
+
+.freshener {
+  position: absolute;
+  left: 58%;
+  top: 34%;
+  width: 38%;
+}
+
+.hangString {
+  position: absolute;
+  left: 50%;
+  top: -21%;
+  width: 1px;
+  height: 21%;
+  background: rgb(255 255 255 / 0.9);
+}
+
+.freshenerPhoto {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 1.2cqw solid #fff;
+  border-radius: 34% 34% 26% 26%;
+  background: rgb(255 255 255 / 0.18);
+  box-shadow: 0 2.5cqw 3cqw rgb(0 0 0 / 0.22);
+}
+
+.freshenerImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.freshenerPlaceholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  font-size: 3.2cqw;
+  font-weight: 600;
+  text-align: center;
+  opacity: 0.85;
+}
+
+/* Slide 2: features */
+
+.mirror {
+  position: absolute;
+  height: auto;
+  /* Feather the photo's rectangular edges into the slide gradient. */
+  -webkit-mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 80%, transparent 100%);
+  mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 80%, transparent 100%);
+}
+
+.babyCutout {
+  position: absolute;
+  height: auto;
+}
+
+.tile {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4cqw;
+  padding: 1.5cqw 2.5cqw;
+  box-sizing: border-box;
+  border-radius: 4.5cqw;
+  background: rgb(255 255 255 / 0.16);
+  text-align: center;
+}
+
+.tileIcon {
+  width: 5.6cqw;
+  height: 5.6cqw;
+  color: #fff;
+}
+
+.tileLabel {
+  font-size: 2.6cqw;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.logoBottom {
+  position: absolute;
+  left: 45.5%;
+  top: 87.5%;
+  width: 11%;
+  height: auto;
+}
+
+/* Slide 3: comparison */
+
+.logoCompare {
+  position: absolute;
+  left: 18%;
+  top: 13.5%;
+  width: 19%;
+  height: auto;
+}
+
+.othersLabel {
+  position: absolute;
+  left: 67.5%;
+  top: 14%;
+  margin: 0;
+  font-size: 5.2cqw;
+  font-weight: 500;
+}
+
+.dogWhiff,
+.dogOthers {
+  position: absolute;
+  height: auto;
+}
+
+.panel {
+  position: absolute;
+  top: 31.6%;
+  width: 46.4%;
+  height: 63.4%;
+  border-radius: 6cqw;
+  box-sizing: border-box;
+}
+
+.panelWhiff {
+  left: 3%;
+  background: rgb(255 255 255 / 0.16);
+  border: 0.25cqw solid rgb(255 255 255 / 0.25);
+}
+
+.panelOthers {
+  left: 50.5%;
+  background: rgb(20 35 140 / 0.22);
+}
+
+.vs {
+  position: absolute;
+  left: 49.7%;
+  top: 41%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 9.2%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #fff;
+  color: #3e61e1;
+  font-size: 3.6cqw;
+  font-weight: 500;
+  box-shadow: 0 0.8cqw 2cqw rgb(0 0 0 / 0.2);
+}
+
+.checkList {
+  position: absolute;
+  width: 44%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.checkList li {
+  display: flex;
+  align-items: center;
+  gap: 2cqw;
+  height: 7.25cqw;
+  font-size: 2.1cqw;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.iconYes,
+.iconNo {
+  flex: none;
+  width: 4cqw;
+  height: 4cqw;
+}
+
+.iconYes {
+  color: #8ef08f;
+}
+
+.iconNo {
+  color: #ff3b3b;
+}
+
+/* Buying panel */
+
+.buy {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.productTitle {
+  margin: 0;
+  color: #2a0a8c;
+  font-size: clamp(2rem, 3.4vw, 3.6rem);
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.guidelinesRow {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.linkButton {
+  padding: 0.25rem 0;
+  border: none;
+  background: none;
+  color: #2a0a8c;
+  font: inherit;
+  font-size: 1.05rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.guidelines {
+  padding: 1rem 1.25rem;
+  border-radius: 1.25rem;
+  background: #e6fbff;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.card {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  padding: 1.1rem 1.25rem;
+  border-radius: 2rem;
+  background: #e6fbff;
+}
+
+.cardLabel {
+  color: #2a0a8c;
+  font-size: 1.35rem;
+  font-weight: 500;
+}
+
+.pillButton,
+.selectWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 26rem);
+  min-height: 3.4rem;
+  padding: 0 3rem;
+  box-sizing: border-box;
+  border-radius: 999px;
+  background: #3e61e1;
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.pillIcon {
+  position: absolute;
+  right: 1.1rem;
+  top: 50%;
+  width: 1.5rem;
+  height: 1.5rem;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.select {
+  width: 100%;
+  height: 100%;
+  min-height: 3.4rem;
+  padding: 0 3rem;
+  border: none;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  text-align: center;
+  appearance: none;
+  opacity: 1;
+}
+
+.select:disabled {
+  cursor: not-allowed;
+}
+
+.selectWrap {
+  padding: 0;
+}
+
+.photoStatus {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.fileName {
+  font-size: 0.9rem;
+  word-break: break-all;
+}
+
+.textButton {
+  padding: 0.25rem 0.5rem;
+  border: none;
+  background: none;
+  color: #3e61e1;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.hiddenInput {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.error {
+  margin: 0;
+  color: #b42318;
+  font-weight: 600;
+}
+
+/* Pack options */
+
+.tiers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-top: 0.5rem;
+}
+
+.tier {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 6.5rem;
+  padding: 1rem 0.5rem;
+  border: 1.5px solid #6cc5c9;
+  border-radius: 2rem;
+  background: #e6fbff;
+  color: #0b1b4d;
+  font: inherit;
+  cursor: pointer;
+}
+
+.tierActive {
+  border: 2.5px solid #3e61e1;
+}
+
+.badge {
+  position: absolute;
+  top: -0.8rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.25rem 0.9rem;
+  border-radius: 999px;
+  background: #3e61e1;
+  color: #fff;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.tierPrices {
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.tierPrices s {
+  color: #8a8a9a;
+}
+
+/* Phones: three narrow cards. Stack the two prices so each one stays on a single line. */
+@media (max-width: 480px) {
+  .tierPrices {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15rem;
+    font-size: 0.78rem;
+  }
+
+  .tierPrices s,
+  .tierPrices strong {
+    white-space: nowrap;
+  }
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.stars {
+  display: inline-flex;
+  gap: 0.2rem;
+}
+
+.starSlot {
+  position: relative;
+  display: inline-flex;
+}
+
+.starSlot svg {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+.starFill {
+  fill: #f5b301;
+  color: #f5b301;
+}
+
+.starSlot:last-child > svg {
+  fill: #d8d8d8;
+  color: #d8d8d8;
+}
+
+.starHalf {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 50%;
+  overflow: hidden;
+  display: inline-flex;
+}
+
+.ratingValue {
+  font-size: 1.8rem;
+  font-weight: 500;
+}
+
+.totalPrice {
+  margin: 0;
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+.totalPrice s {
+  color: #9a9aa6;
+  font-weight: 400;
+}
+
+.totalPrice strong {
+  color: #111;
+  font-weight: 700;
+}
+
+.nextStep {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #2a0a8c;
+}

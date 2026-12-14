@@ -1,0 +1,39 @@
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--store-font, var(--font-geist-sans));
+  --font-mono: var(--font-geist-mono);
+}
+
+@theme inline {
+  --color-canvas: var(--store-canvas);
+  --color-surface: var(--store-surface);
+  --color-ink: var(--store-ink);
+  --color-muted: var(--store-muted);
+  --color-muted-surface: var(--store-muted-surface);
+  --color-outline: var(--store-outline);
+  --color-emerald-50: var(--store-brand-50);
+  --color-emerald-100: var(--store-brand-100);
+  --color-emerald-200: var(--store-brand-200);
+  --color-emerald-300: var(--store-brand-300);
+  --color-emerald-400: var(--store-brand-400);
+  --color-emerald-500: var(--store-brand-500);
+  --color-emerald-600: var(--store-brand-600);
+  --color-emerald-700: var(--store-brand-700);
+  --color-emerald-800: var(--store-brand-800);
+  --color-emerald-900: var(--store-brand-900);
+  --color-emerald-950: var(--store-brand-950);
+  --color-teal-50: var(--store-accent-50);
+  --color-teal-100: var(--store-accent-100);
+  --color-teal-200: var(--store-accent-200);
+  --color-teal-300: var(--store-accent-300);
+  --color-teal-400: var(--store-accent-400);
+  --color-teal-500: var(--store-accent-500);
+  --color-teal-600: var(--store-accent-600);
+  --color-teal-700: var(--store-accent-700);
+  --color-teal-800: var(--store-accent-800);
+  --color-teal-900: var(--store-accent-900);
+  --color-teal-950: var(--store-accent-950);
+}

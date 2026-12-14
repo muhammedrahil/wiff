@@ -1,0 +1,56 @@
+{
+  "name": "whiff",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "NODE_OPTIONS=\"--dns-result-order=ipv4first --no-network-family-autoselection\" next dev",
+    "dev:https": "NODE_OPTIONS=\"--dns-result-order=ipv4first --no-network-family-autoselection\" next dev --experimental-https --port 4333",
+    "build": "next build",
+    "start": "NODE_OPTIONS=\"--dns-result-order=ipv4first --no-network-family-autoselection\" next start",
+    "lint": "eslint",
+    "env:sync": "node scripts/sync-environment.cjs --write",
+    "env:check": "node scripts/sync-environment.cjs --check",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "NODE_OPTIONS=\"--dns-result-order=ipv4first --no-network-family-autoselection\" tsx scripts/migrate.ts",
+    "db:push": "node scripts/guard-db-push.cjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "format:changed": "node scripts/format-changed.cjs",
+    "format:check:changed": "node scripts/format-changed.cjs --check"
+  },
+  "dependencies": {
+    "@imagekit/next": "^2.1.6",
+    "@neon/config": "^1.14.8",
+    "@neondatabase/serverless": "^1.0.2",
+    "dotenv": "^17.3.1",
+    "drizzle-orm": "^0.45.2",
+    "lucide-react": "^1.16.0",
+    "next": "16.5.0",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "drizzle-kit": "^0.31.10",
+    "eslint": "^9",
+    "eslint-config-next": "16.5.0",
+    "eslint-config-prettier": "10.1.8",
+    "prettier": "3.10.1",
+    "tailwindcss": "^4",
+    "tsx": "^4.19.2",
+    "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "allowScripts": {
+    "esbuild@0.18.20": true,
+    "esbuild@0.25.12": true,
+    "esbuild@0.27.2": true,
+    "unrs-resolver@1.11.1": true
+  }
+}

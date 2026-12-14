@@ -1,0 +1,10 @@
+# Preserve the exact bytes already applied and hashed by the migration journal.
+drizzle/0014_lead_board_order.sql -text whitespace=cr-at-eol
+drizzle/0015_store_offers_campaigns.sql -text whitespace=cr-at-eol
+drizzle/0016_store_media_lifecycle.sql text eol=lf
+drizzle/0017_order_fulfillment.sql text eol=lf
+drizzle/0018_order_returns_refunds.sql text eol=lf
+drizzle/0019_store_finance.sql -text whitespace=cr-at-eol
+drizzle/0020_order_experience.sql text eol=lf
+drizzle/0021_order_attribution.sql text eol=lf
+drizzle/0022_ads_conversions.sql text eol=lf

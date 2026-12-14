@@ -1,0 +1,364 @@
+/* Choose Your Bundle page, styled from the client's "Choose your bundle" design. */
+
+.page {
+  min-height: 100svh;
+  background: #f6fbff;
+  color: #14172a;
+  padding-bottom: 4rem;
+}
+
+/* ---------- Hero: title, sticker art, swoosh and the green ground ---------- */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(55% 70% at 72% 62%, rgb(96 132 255 / 0.3) 0%, transparent 70%),
+    radial-gradient(40% 70% at 12% 60%, rgb(20 22 120 / 0.35) 0%, transparent 75%),
+    linear-gradient(180deg, #393be7 0%, #3446d8 100%);
+  color: #fff;
+  padding: clamp(1.5rem, 4vw, 3rem) clamp(1.25rem, 6vw, 6rem) clamp(4.5rem, 9vw, 7.5rem);
+}
+
+/* The curved green ground the vibe tiles sit on. */
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: -15%;
+  right: -15%;
+  bottom: -1px;
+  height: clamp(3rem, 7vw, 5.5rem);
+  background: #9be58f;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+
+.swoosh {
+  position: absolute;
+  z-index: 0;
+  left: 0;
+  bottom: clamp(1.5rem, 4vw, 3rem);
+  width: 100%;
+  height: 78%;
+  fill: #b7f7a9;
+  opacity: 0.95;
+}
+
+.heroInner {
+  position: relative;
+  z-index: 2;
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2.5rem);
+}
+
+.heroTitle {
+  position: relative;
+  margin: 0;
+  width: max-content;
+  max-width: 100%;
+  font-size: clamp(3.25rem, 5.4vw, 5.5rem);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: 0.005em;
+  background: linear-gradient(180deg, #ffffff 35%, #dcffd5 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0.6rem 1.6rem rgb(110 120 255 / 0.75));
+}
+
+.heroLine {
+  display: block;
+  white-space: nowrap;
+}
+
+/* The small green spark before "Custom". */
+.heroSpark {
+  position: absolute;
+  left: -0.55em;
+  top: -0.25em;
+  width: 0.45em;
+  height: 0.35em;
+  background:
+    linear-gradient(#b7f7a9, #b7f7a9) 0 0 / 0.09em 0.3em no-repeat,
+    linear-gradient(#b7f7a9, #b7f7a9) 0.22em 0.05em / 0.09em 0.24em no-repeat;
+  transform: rotate(-35deg);
+  border-radius: 999px;
+}
+
+.heroArt {
+  min-width: 0;
+}
+
+.heroImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 0.9rem 1.2rem rgb(10 16 90 / 0.35));
+}
+
+/* ---------- Choose Your Vibe ---------- */
+
+.vibeSection {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: clamp(1.75rem, 4vw, 2.5rem);
+  margin-top: -1px;
+  padding: 0 clamp(1rem, 4vw, 3rem) clamp(2.5rem, 6vw, 4.5rem);
+  background: linear-gradient(180deg, #9be58f 0%, #a9e99f 55%, #c4f0bb 100%);
+}
+
+.vibeTitle {
+  margin: calc(-1 * clamp(4rem, 8vw, 6rem)) 0 0;
+  padding: 0.85rem 2rem;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #5a5cf0 0%, #393be7 100%);
+  color: #fff;
+  font-size: clamp(1.1rem, 2.2vw, 1.6rem);
+  font-weight: 700;
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.25) inset,
+    0 0.75rem 2rem rgb(57 59 231 / 0.45);
+}
+
+.vibeGrid {
+  width: min(980px, 100%);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.6vw, 1.25rem);
+}
+
+.vibeTile {
+  display: grid;
+  grid-template-columns: 4.25rem minmax(0, 1fr) 4.25rem;
+  align-items: center;
+  min-height: 5.75rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid rgb(255 255 255 / 0.85);
+  border-radius: 1.5rem;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.85) 0%, rgb(226 252 220 / 0.9) 100%);
+  box-shadow: 0 0.5rem 1.5rem rgb(30 90 40 / 0.1);
+  color: #3433d6;
+  font: inherit;
+  font-size: clamp(1.05rem, 1.7vw, 1.35rem);
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.vibeTile:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0.75rem 1.75rem rgb(30 90 40 / 0.16);
+}
+
+.vibeTile:focus-visible {
+  outline: 3px solid #393be7;
+  outline-offset: 3px;
+}
+
+.vibeTileActive {
+  border-color: #393be7;
+  background: linear-gradient(180deg, #ffffff 0%, #eef0ff 100%);
+  box-shadow:
+    0 0 0 2px #393be7,
+    0 0.75rem 1.75rem rgb(57 59 231 / 0.25);
+}
+
+.vibeImage {
+  width: 4.25rem;
+  height: 4.25rem;
+  object-fit: contain;
+}
+
+.vibeName {
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* Pack selector */
+
+.packSection {
+  display: grid;
+  justify-items: center;
+  gap: 1.5rem;
+  padding: clamp(2.5rem, 6vw, 4rem) 1rem 2rem;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: clamp(1.3rem, 2.8vw, 1.8rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.packGroup {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  width: min(760px, 100%);
+  padding: 0.5rem;
+  border-radius: 999px;
+  background: #efefef;
+  box-shadow: inset 0 1px 3px rgba(20, 23, 42, 0.08);
+}
+
+.packOption {
+  flex: 1 1 140px;
+  display: grid;
+  justify-items: center;
+  gap: 0.15rem;
+  padding: 0.85rem 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #14172a;
+  font: inherit;
+  cursor: pointer;
+}
+
+.packOption:focus-visible {
+  outline: 3px solid #14172a;
+  outline-offset: 2px;
+}
+
+.packOptionActive {
+  background: linear-gradient(180deg, #5a5ce9 0%, #3b3be7 100%);
+  color: #fff;
+  box-shadow: 0 10px 22px rgba(59, 59, 231, 0.3);
+}
+
+.packName {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.packSave {
+  font-size: 1rem;
+  opacity: 0.85;
+}
+
+/* Best sellers */
+
+.bestSection {
+  display: grid;
+  justify-items: center;
+  gap: 2rem;
+  padding: 1.5rem 1rem 0;
+}
+
+.bestTitle {
+  margin: 0;
+  padding: 0.7rem 1.75rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #e8fde4 0%, #c8f7bd 100%);
+  font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+.bestGrid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: min(900px, 100%);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.25rem;
+}
+
+.bestItem {
+  display: grid;
+  gap: 0.6rem;
+  justify-items: center;
+  width: clamp(140px, 21%, 200px);
+  min-width: 0;
+}
+
+.bestCard {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #f2f2f2;
+}
+
+.bestImage {
+  position: absolute;
+  inset: 1rem;
+  width: calc(100% - 2rem);
+  height: calc(100% - 2rem);
+  object-fit: contain;
+}
+
+.bestName {
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 860px) {
+  .heroInner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+
+  .heroTitle {
+    padding-left: 0.5em;
+    font-size: clamp(2.75rem, 13vw, 5rem);
+  }
+
+  .heroSpark {
+    left: 0;
+  }
+
+  .swoosh {
+    height: 45%;
+  }
+}
+
+@media (max-width: 640px) {
+  .vibeGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .vibeTile {
+    grid-template-columns: 3rem minmax(0, 1fr);
+    gap: 0.5rem;
+    min-height: 4.5rem;
+    padding: 0.6rem 0.75rem;
+    border-radius: 1.15rem;
+  }
+
+  .vibeImage {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .bestItem {
+    width: calc(50% - 0.625rem);
+  }
+
+  .packGroup {
+    border-radius: 24px;
+  }
+
+  .packOption {
+    flex-basis: 45%;
+  }
+}

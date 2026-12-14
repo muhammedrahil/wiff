@@ -1,0 +1,16 @@
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@import "../theme.css";
+
+/* Keep the complete storefront utility order, without scanning admin screens,
+   documentation, scripts or test fixtures into the customer stylesheet. */
+@source "./";
+@source "../layout.tsx";
+@source "../error.tsx";
+@source "../global-error.tsx";
+@source "../not-found.tsx";
+@source "../../components";
+@source not "../../components/admin";
+@source "../../hooks";
+@source "../../lib";
+@source "../../assets";

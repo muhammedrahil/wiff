@@ -1,0 +1,948 @@
+/*
+ * Whiff landing page, built from the client's 1920 × 1080 slides.
+ * From 1024px up, --u is one design pixel, so desktop keeps the slide proportions.
+ * Below that, sections stack in a single column with rem sizes.
+ */
+
+.landing {
+  --u: calc(min(100vw, 1920px) / 1920);
+  --indigo: #393be7;
+  --blue: #3e61e1;
+  --navy: #280f91;
+  --mint: #c5ffbc;
+  --ink: #2d2e30;
+  --ice: #f8feff;
+  --tick: #59bff7;
+  --panel: linear-gradient(180deg, #e6fbff 0%, #fefbff 100%);
+
+  overflow-x: clip;
+  color: var(--ink);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+.frame {
+  max-width: 1920px;
+  margin-inline: auto;
+}
+
+/* Mint marker behind a highlighted word. */
+.highlight {
+  position: relative;
+  z-index: 0;
+  display: inline-block;
+  padding-inline: 0.16em;
+  white-space: nowrap;
+}
+
+.highlight::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0.06em -0.04em -0.04em;
+  border-radius: 0.17em;
+  background: var(--mint);
+  content: "";
+  transform: rotate(-2deg) skewX(-9deg);
+}
+
+.title {
+  margin: 0;
+  color: var(--navy);
+  font-size: 2.25rem;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+/* ---------- Hero (slide 1) ---------- */
+
+.hero {
+  background: var(--indigo);
+  color: #fff;
+}
+
+.heroInner {
+  display: grid;
+  gap: 2.5rem;
+  padding: 2rem 1.25rem 3.5rem;
+}
+
+.heroHeading {
+  margin: 0;
+  font-size: clamp(2.75rem, 12vw, 4.25rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+}
+
+.heroText {
+  max-width: 36rem;
+  margin: 1.5rem 0 0;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0 1.75rem;
+  border-radius: 999px;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.buttonPrimary {
+  background: linear-gradient(180deg, #ebffe7 0%, var(--mint) 100%);
+  box-shadow: 0 0 1.75rem rgb(197 255 188 / 0.55);
+  color: var(--indigo);
+}
+
+.buttonPrimary:hover {
+  box-shadow: 0 0 2.5rem rgb(197 255 188 / 0.8);
+}
+
+.buttonOutline {
+  border: 2px solid var(--mint);
+  box-shadow:
+    0 0 1.25rem rgb(197 255 188 / 0.35),
+    inset 0 0 1rem rgb(197 255 188 / 0.2);
+  color: #fff;
+}
+
+.buttonOutline:hover {
+  background: rgb(255 255 255 / 0.08);
+}
+
+.heroArt {
+  position: relative;
+  width: 100%;
+  max-width: 34rem;
+  margin-inline: auto;
+  aspect-ratio: 834 / 733;
+}
+
+.heroLayer {
+  position: absolute;
+}
+
+.heroLayer img {
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- How it works (slide 2) ---------- */
+
+.how {
+  background: var(--ice);
+}
+
+.howInner {
+  padding: 4rem 1.25rem;
+  text-align: center;
+}
+
+.steps {
+  display: grid;
+  gap: 3.5rem;
+  margin: 3rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stepHead {
+  position: relative;
+  width: 100%;
+  color: var(--ink);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.stepBadge {
+  display: inline-grid;
+  width: 1.4em;
+  height: 1.4em;
+  margin-left: 0.4em;
+  place-items: center;
+  border-radius: 0.22em;
+  background: var(--indigo);
+  color: #fff;
+  font-size: 0.9em;
+  vertical-align: 0.05em;
+}
+
+.stepIcon {
+  display: flex;
+  height: 10rem;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1.75rem;
+}
+
+.stepIcon img {
+  width: auto;
+  height: 100%;
+}
+
+.stepText {
+  max-width: 17rem;
+  margin: 1.5rem 0 0;
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* ---------- Why choose us (slide 3) ---------- */
+
+.why {
+  background: var(--blue);
+}
+
+.whyInner {
+  display: grid;
+  gap: 1.5rem;
+  padding: 3rem 1.25rem;
+}
+
+.whyPhoto {
+  width: 100%;
+  max-width: 30rem;
+  margin-inline: auto;
+}
+
+.whyPhoto img {
+  width: 100%;
+  height: auto;
+}
+
+.whyCard {
+  padding: 2.25rem 1.5rem;
+  border-radius: 2rem;
+  background: var(--panel);
+}
+
+.whyList {
+  display: grid;
+  gap: 1rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.whyItem {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  font-size: 1.0625rem;
+  font-weight: 500;
+}
+
+.whyIcon {
+  display: grid;
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--indigo);
+  color: #fff;
+}
+
+.whyIcon svg {
+  width: 55%;
+  height: 55%;
+}
+
+/* ---------- Featured reviews and photo collage (slide 4) ---------- */
+
+.reviews {
+  background: var(--blue);
+  padding: 1.5rem 0.75rem;
+}
+
+.reviewsPanel {
+  position: relative;
+  padding: 2.75rem 1.25rem;
+  border-radius: 2rem;
+  background: var(--panel);
+}
+
+.reviewStack {
+  display: grid;
+  gap: 0.875rem;
+  margin-top: 2rem;
+}
+
+.collage {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  margin-top: 2rem;
+}
+
+.collagePhoto {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  border-radius: 0.75rem;
+  box-shadow: 0 0.5rem 1.25rem rgb(80 90 220 / 0.25);
+}
+
+.collagePhoto img {
+  object-fit: cover;
+}
+
+/* ---------- Review card (slides 4 and 7) ---------- */
+
+.card {
+  margin: 0;
+  padding: 1rem 1.25rem 1.125rem;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 0.5rem 1.5rem rgb(62 97 225 / 0.16);
+  break-inside: avoid;
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.stars {
+  display: flex;
+  gap: 0.125rem;
+  color: var(--blue);
+}
+
+.star {
+  position: relative;
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.star svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.starEmpty {
+  color: #d2daf8;
+}
+
+.starHalf {
+  position: absolute;
+  inset: 0 50% 0 0;
+  overflow: hidden;
+}
+
+.starHalf svg {
+  width: 200%;
+}
+
+.reviewer {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #111;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.tick {
+  width: 1.05rem;
+  height: 1.05rem;
+  flex: none;
+}
+
+.cardText {
+  margin: 0.625rem 0 0;
+  color: #111;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+/* ---------- Brand (slide 5) ---------- */
+
+.brand {
+  position: relative;
+  background: var(--ice);
+  padding: 1.5rem 0.75rem 0;
+}
+
+.brandPanel {
+  position: relative;
+  padding: 3rem 1.5rem 0;
+  overflow: hidden;
+  border-radius: 2rem 2rem 0 0;
+  background: var(--blue);
+  color: #fff;
+}
+
+.brandTitle {
+  margin: 0;
+  text-wrap: balance;
+  font-size: 2.25rem;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.brandHighlight {
+  color: var(--blue);
+}
+
+.brandCopy {
+  margin-top: 2rem;
+}
+
+.brandLead {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.45;
+}
+
+.brandNote {
+  margin: 1.25rem 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.8;
+}
+
+.brandNote strong {
+  color: var(--mint);
+  font-weight: 700;
+}
+
+.stats {
+  display: flex;
+  align-items: stretch;
+  gap: 1.75rem;
+  margin: 2rem 0 0;
+}
+
+.stats > div + div {
+  padding-left: 1.75rem;
+  border-left: 1px solid rgb(255 255 255 / 0.8);
+}
+
+.statValue {
+  margin: 0;
+  font-size: 2.25rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.statLabel {
+  margin: 0.5rem 0 0;
+  font-size: 0.9375rem;
+}
+
+.packets {
+  width: min(100%, 26rem);
+  margin: 1.5rem auto 0;
+}
+
+.packets img {
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- Customer gallery (slide 6) ---------- */
+
+.gallery {
+  background: #fff;
+}
+
+.galleryInner {
+  padding: 4rem 1.25rem;
+  text-align: center;
+}
+
+.galleryGrid {
+  margin-top: 2.5rem;
+  column-count: 2;
+  column-gap: 0.75rem;
+}
+
+.galleryPhoto {
+  margin: 0 0 0.75rem;
+  overflow: hidden;
+  border-radius: 1rem;
+  box-shadow: 0 0.5rem 1.25rem rgb(80 90 220 / 0.18);
+  break-inside: avoid;
+}
+
+.galleryPhoto img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.4s ease;
+}
+
+.galleryPhoto:hover img {
+  transform: scale(1.04);
+}
+
+/* ---------- Review wall (slide 7) ---------- */
+
+.wall {
+  background: var(--ice);
+}
+
+.wallInner {
+  padding: 4rem 1.25rem;
+  text-align: center;
+}
+
+.wallGrid {
+  margin-top: 2.5rem;
+  column-gap: 1rem;
+  text-align: left;
+}
+
+.wallColumn {
+  display: contents;
+}
+
+.wallGrid .card {
+  margin-bottom: 1rem;
+}
+
+/* ---------- Motion ---------- */
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(1.25rem);
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.85) rotate(-6deg);
+  }
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-2.5%) rotate(1.5deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Transform only, so the heading still counts as painted for LCP. */
+  .heroCopy {
+    animation: slideUp 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .heroShapes {
+    animation: rise 0.8s 0.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .heroCat {
+    animation: float 6s 0.9s ease-in-out infinite;
+  }
+
+  .heroBadge {
+    animation: popIn 0.6s 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+    transform-origin: 75% 25%;
+  }
+
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise linear both;
+      animation-range: entry 0% entry 45%;
+      animation-timeline: view();
+    }
+  }
+}
+
+/* ---------- Tablet ---------- */
+
+@media (min-width: 640px) {
+  .galleryGrid {
+    column-count: 3;
+  }
+
+  .wallGrid {
+    column-count: 2;
+  }
+}
+
+@media (min-width: 768px) {
+  .title,
+  .brandTitle {
+    font-size: 3rem;
+  }
+
+  .steps {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+  }
+
+  /* Connector line from this step's badge to the next step's label. */
+  .step:not(:last-child) .stepHead::after {
+    position: absolute;
+    top: 50%;
+    right: calc(-50% + 3.4em);
+    left: calc(50% + 3.4em);
+    height: 1px;
+    background: #8b8b8c;
+    content: "";
+  }
+
+  .stepText {
+    padding-inline: 1rem;
+  }
+
+  .galleryGrid {
+    column-count: 4;
+  }
+}
+
+/* ---------- Desktop: slide proportions ---------- */
+
+@media (min-width: 1024px) {
+  /* Plus Jakarta Sans runs wider than the design's Gilroy; sizes match the PDF's line widths. */
+  .title,
+  .brandTitle {
+    font-size: calc(var(--u) * 84);
+    line-height: 1;
+  }
+
+  /* Hero */
+  .heroInner {
+    grid-template-columns: 1fr calc(var(--u) * 834);
+    align-items: center;
+    gap: 0;
+    min-height: calc(var(--u) * 900);
+    padding: calc(var(--u) * 30) calc(var(--u) * 99) calc(var(--u) * 130) calc(var(--u) * 135);
+  }
+
+  .heroHeading {
+    font-size: calc(var(--u) * 121);
+  }
+
+  .heroText {
+    max-width: none;
+    margin-top: calc(var(--u) * 85);
+    font-size: calc(var(--u) * 29);
+  }
+
+  .heroActions {
+    gap: calc(var(--u) * 14);
+    margin-top: calc(var(--u) * 110);
+  }
+
+  .button {
+    min-height: calc(var(--u) * 90);
+    padding: 0 calc(var(--u) * 48);
+    font-size: max(1rem, calc(var(--u) * 32));
+  }
+
+  .heroArt {
+    max-width: none;
+  }
+
+  /* How it works */
+  .howInner {
+    padding: calc(var(--u) * 100) calc(var(--u) * 100) calc(var(--u) * 150);
+  }
+
+  .howInner .title {
+    font-size: calc(var(--u) * 90);
+  }
+
+  .steps {
+    grid-template-columns: repeat(3, calc(var(--u) * 500));
+    justify-content: center;
+    margin-top: calc(var(--u) * 135);
+  }
+
+  .stepHead {
+    font-size: max(1rem, calc(var(--u) * 29));
+  }
+
+  .stepIcon {
+    height: calc(var(--u) * 282);
+    margin-top: calc(var(--u) * 90);
+  }
+
+  .stepText {
+    max-width: calc(var(--u) * 360);
+    margin-top: calc(var(--u) * 44);
+    font-weight: 600;
+    line-height: 1.3;
+    font-size: max(1rem, calc(var(--u) * 30));
+  }
+
+  /* Why choose us */
+  .whyInner {
+    grid-template-columns: calc(var(--u) * 703) calc(var(--u) * 907);
+    align-items: start;
+    justify-content: space-between;
+    gap: 0;
+    padding: calc(var(--u) * 122) calc(var(--u) * 113) calc(var(--u) * 98) calc(var(--u) * 134);
+  }
+
+  .whyPhoto {
+    max-width: none;
+    margin-top: calc(var(--u) * 24);
+  }
+
+  .whyCard {
+    min-height: calc(var(--u) * 860);
+    padding: calc(var(--u) * 110) calc(var(--u) * 80) calc(var(--u) * 100) calc(var(--u) * 118);
+    border-radius: calc(var(--u) * 70);
+  }
+
+  .whyCard .title {
+    font-size: calc(var(--u) * 74);
+    white-space: nowrap;
+  }
+
+  .whyList {
+    gap: calc(var(--u) * 12);
+    margin-top: calc(var(--u) * 75);
+  }
+
+  .whyItem {
+    gap: calc(var(--u) * 40);
+    line-height: 1.5;
+    font-size: max(1rem, calc(var(--u) * 34));
+  }
+
+  .whyIcon {
+    width: calc(var(--u) * 34);
+    height: calc(var(--u) * 34);
+    margin-left: calc(var(--u) * 26);
+  }
+
+  /* Featured reviews */
+  .reviews {
+    padding: calc(var(--u) * 75) calc(var(--u) * 103) calc(var(--u) * 95) calc(var(--u) * 101);
+  }
+
+  .reviewsPanel {
+    min-height: calc(var(--u) * 910);
+    padding: calc(var(--u) * 105) 0 calc(var(--u) * 80) calc(var(--u) * 151);
+    border-radius: calc(var(--u) * 122);
+  }
+
+  .reviewsPanel .title {
+    white-space: nowrap;
+    line-height: 0.97;
+  }
+
+  .reviewStack {
+    display: block;
+    margin-top: calc(var(--u) * 50);
+  }
+
+  .reviewStack .card {
+    width: max(19rem, calc(var(--u) * 470));
+    margin-left: calc(var(--u) * -16);
+  }
+
+  .reviewStack .card + .card {
+    margin-top: calc(var(--u) * 42);
+  }
+
+  .reviewStack .card:nth-child(2) {
+    margin-left: calc(var(--u) * 114);
+  }
+
+  .reviewStack .card:nth-child(3) {
+    margin-left: calc(var(--u) * 6);
+  }
+
+  .collage {
+    position: absolute;
+    top: calc(var(--u) * 164);
+    left: calc(var(--u) * 969);
+    display: block;
+    width: calc(var(--u) * 613);
+    height: calc(var(--u) * 618);
+    margin: 0;
+  }
+
+  .collagePhoto {
+    position: absolute;
+    top: calc(var(--u) * var(--y));
+    left: calc(var(--u) * var(--x));
+    width: calc(var(--u) * var(--w));
+    height: calc(var(--u) * var(--h));
+    aspect-ratio: auto;
+    border-radius: 2px;
+    box-shadow: calc(var(--u) * 8) calc(var(--u) * 12) calc(var(--u) * 24) rgb(80 90 220 / 0.3);
+  }
+
+  .card {
+    padding: calc(var(--u) * 22) calc(var(--u) * 28) calc(var(--u) * 26);
+    border-radius: max(0.875rem, calc(var(--u) * 20));
+  }
+
+  .star {
+    width: max(1rem, calc(var(--u) * 25));
+    height: max(1rem, calc(var(--u) * 25));
+  }
+
+  .reviewer {
+    font-size: max(0.875rem, calc(var(--u) * 22));
+  }
+
+  .tick {
+    width: max(0.875rem, calc(var(--u) * 23));
+    height: max(0.875rem, calc(var(--u) * 23));
+  }
+
+  .cardText {
+    margin-top: calc(var(--u) * 14);
+    font-size: max(0.875rem, calc(var(--u) * 20.5));
+  }
+
+  /* Brand */
+  .brand {
+    min-height: calc(var(--u) * 1080);
+    padding: calc(var(--u) * 75) calc(var(--u) * 103) calc(var(--u) * 95) calc(var(--u) * 101);
+    overflow: hidden;
+  }
+
+  .brandPanel {
+    min-height: calc(var(--u) * 910);
+    padding: calc(var(--u) * 100);
+    overflow: visible;
+    border-radius: calc(var(--u) * 122);
+  }
+
+  .brandTitle {
+    padding-left: calc(var(--u) * 60);
+  }
+
+  .brandCopy {
+    max-width: calc(var(--u) * 660);
+    margin: calc(var(--u) * 85) 0 0 calc(var(--u) * 808);
+  }
+
+  .brandLead {
+    font-size: calc(var(--u) * 29);
+    line-height: 1.38;
+  }
+
+  .brandNote {
+    max-width: calc(var(--u) * 480);
+    margin-top: calc(var(--u) * 45);
+    font-size: max(0.875rem, calc(var(--u) * 21));
+  }
+
+  .stats {
+    gap: calc(var(--u) * 44);
+    margin-top: calc(var(--u) * 80);
+  }
+
+  .stats > div + div {
+    padding-left: calc(var(--u) * 44);
+  }
+
+  .statValue {
+    font-size: calc(var(--u) * 60);
+  }
+
+  .statLabel {
+    margin-top: calc(var(--u) * 10);
+    font-size: max(0.875rem, calc(var(--u) * 21));
+  }
+
+  .packets {
+    position: absolute;
+    z-index: 1;
+    top: calc(var(--u) * 271);
+    left: calc(var(--u) * -121);
+    width: calc(var(--u) * 950);
+    margin: 0;
+    pointer-events: none;
+  }
+
+  /* Gallery */
+  .galleryInner,
+  .wallInner {
+    padding: calc(var(--u) * 120) calc(var(--u) * 130);
+  }
+
+  .galleryGrid {
+    margin-top: calc(var(--u) * 80);
+    column-count: 6;
+    column-gap: calc(var(--u) * 24);
+  }
+
+  .galleryPhoto {
+    margin-bottom: calc(var(--u) * 24);
+  }
+
+  /* Review wall: the design's three staggered columns. */
+  .wallGrid {
+    display: flex;
+    justify-content: center;
+    gap: calc(var(--u) * 86);
+    margin-top: calc(var(--u) * 80);
+    column-count: auto;
+  }
+
+  .wallColumn {
+    display: flex;
+    width: calc(var(--u) * 470);
+    flex-direction: column;
+    gap: calc(var(--u) * 16);
+  }
+
+  .wallColumn:nth-child(1) {
+    margin-top: calc(var(--u) * 68);
+  }
+
+  .wallColumn:nth-child(3) {
+    margin-top: calc(var(--u) * 86);
+  }
+
+  .wallGrid .card {
+    margin: 0;
+  }
+}

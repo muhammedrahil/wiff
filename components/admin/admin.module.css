@@ -1,0 +1,846 @@
+/* Owner admin panel: indigo sidebar, light workspace, Whiff brand colours. */
+
+.shell {
+  --indigo: #393be7;
+  --indigo-deep: #2224a8;
+  --ink: #171a33;
+  --muted: #646a82;
+  --line: #e4e6f0;
+  --surface: #ffffff;
+  --canvas: #f4f5fb;
+  --mint: #c5ffbc;
+  --danger: #c4321f;
+
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  /* Keeps the sidebar column indigo when the workspace is taller than the screen. */
+  background: linear-gradient(90deg, var(--indigo-deep) 260px, var(--canvas) 260px);
+  color: var(--ink);
+  font-size: 0.95rem;
+}
+
+/* ---------- Sidebar ---------- */
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1.5rem 1rem;
+  background:
+    radial-gradient(120% 60% at 0% 0%, rgb(120 125 255 / 0.35) 0%, transparent 60%),
+    linear-gradient(180deg, var(--indigo) 0%, var(--indigo-deep) 100%);
+  color: #fff;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0 0.5rem 1.5rem;
+}
+
+.brandLogo {
+  width: auto;
+  height: 2.25rem;
+}
+
+.brandTag {
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.16);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.navHeading {
+  margin: 0.5rem 0.75rem 0.35rem;
+  color: rgb(255 255 255 / 0.6);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.nav {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: transparent;
+  color: rgb(255 255 255 / 0.82);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.navItem:hover {
+  background: rgb(255 255 255 / 0.1);
+  color: #fff;
+}
+
+.navItem:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 2px;
+}
+
+.navItemActive,
+.navItemActive:hover {
+  background: #fff;
+  color: var(--indigo);
+  box-shadow: 0 0.5rem 1.25rem rgb(10 12 80 / 0.25);
+}
+
+.navIcon {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex-shrink: 0;
+}
+
+.navLabel {
+  flex: 1;
+  white-space: nowrap;
+}
+
+.navCount {
+  min-width: 1.6rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.16);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.navItemActive .navCount {
+  background: #eef0ff;
+  color: var(--indigo);
+}
+
+.sidebarFooter {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid rgb(255 255 255 / 0.15);
+}
+
+/* ---------- Main workspace ---------- */
+
+.main {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: 1.25rem;
+  width: 100%;
+  max-width: 1080px;
+  padding: 2.25rem clamp(1rem, 3.5vw, 3rem) 4rem;
+}
+
+.mainHeader {
+  display: grid;
+  gap: 0.35rem;
+  padding-bottom: 0.25rem;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--indigo);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mainTitle {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.mainHint {
+  margin: 0;
+  max-width: 40rem;
+  color: var(--muted);
+}
+
+.panel {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 1.1rem;
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgb(20 24 60 / 0.04);
+}
+
+.panelHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+}
+
+.panelTitle {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.panelMeta {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* ---------- Forms ---------- */
+
+.addForm {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.addFields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  align-content: flex-end;
+  gap: 0.75rem;
+}
+
+.packForm,
+.cardForm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+
+.field,
+.fieldSmall {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.field {
+  flex: 1 1 200px;
+}
+
+.fieldSmall {
+  flex: 0 0 104px;
+}
+
+.fieldLabel {
+  color: #474c63;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.field input,
+.fieldSmall input {
+  height: 2.75rem;
+  min-width: 0;
+  padding: 0 0.85rem;
+  border: 1px solid #cfd3e3;
+  border-radius: 0.65rem;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.field input:focus-visible,
+.fieldSmall input:focus-visible {
+  outline: none;
+  border-color: var(--indigo);
+  box-shadow: 0 0 0 3px rgb(57 59 231 / 0.18);
+}
+
+/* Image picker: the whole box is the label; the real input stays keyboard-focusable. */
+.drop {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 7.5rem;
+  padding: 1rem;
+  border: 1.5px dashed #b8bdf5;
+  border-radius: 0.9rem;
+  background: #f7f7ff;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.drop:hover {
+  border-color: var(--indigo);
+  background: #f0f1ff;
+}
+
+.drop:focus-within {
+  border-color: var(--indigo);
+  box-shadow: 0 0 0 3px rgb(57 59 231 / 0.18);
+}
+
+.dropCompact {
+  flex: 1 1 100%;
+  min-height: 0;
+  padding: 0.6rem;
+}
+
+.dropPreview {
+  display: grid;
+  place-items: center;
+  width: 5.5rem;
+  height: 5.5rem;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(20 24 60 / 0.08);
+}
+
+.dropCompact .dropPreview {
+  width: 3.5rem;
+  height: 3.5rem;
+}
+
+.dropPreview img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.dropIcon {
+  width: 1.75rem;
+  height: 1.75rem;
+  color: var(--indigo);
+}
+
+.dropText {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.dropTitle {
+  color: var(--indigo);
+  font-weight: 700;
+}
+
+.dropHint {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.82rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fileInput {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* ---------- Buttons ---------- */
+
+.primary,
+.secondary {
+  height: 2.75rem;
+  padding: 0 1.15rem;
+  border: 1px solid transparent;
+  border-radius: 0.65rem;
+  font: inherit;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.primary {
+  background: var(--indigo);
+  color: #fff;
+  box-shadow: 0 0.4rem 1rem rgb(57 59 231 / 0.25);
+}
+
+.primary:hover:not(:disabled) {
+  background: #2f31d4;
+}
+
+.secondary {
+  border-color: #cfd3e3;
+  background: #fff;
+  color: var(--ink);
+}
+
+.secondary:hover:not(:disabled) {
+  background: #f4f5fb;
+}
+
+.primary:disabled,
+.secondary:disabled {
+  opacity: 0.5;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.primary:focus-visible,
+.secondary:focus-visible,
+.iconButton:focus-visible {
+  outline: 2px solid var(--indigo);
+  outline-offset: 2px;
+}
+
+.iconActions {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.iconButton {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  background: #fff;
+  color: #3d4260;
+  cursor: pointer;
+}
+
+.iconButton svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.iconButton:hover:not(:disabled) {
+  border-color: #c9cdf8;
+  background: #f0f1ff;
+  color: var(--indigo);
+}
+
+.iconDanger:hover:not(:disabled) {
+  border-color: #f3c4bd;
+  background: #fff3f1;
+  color: var(--danger);
+}
+
+.iconButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---------- Messages ---------- */
+
+.status {
+  margin: 0;
+  min-height: 1.25rem;
+  font-size: 0.875rem;
+}
+
+/* An empty live region takes no space, so forms don't end in a gap. */
+.status:empty {
+  min-height: 0;
+  margin-top: -1rem;
+}
+
+.ok {
+  color: #1a7f37;
+}
+
+.error {
+  color: var(--danger, #c4321f);
+}
+
+.empty {
+  margin: 0;
+  padding: 2rem 1rem;
+  border: 1.5px dashed var(--line);
+  border-radius: 0.9rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* ---------- Image cards (vibes, best sellers) ---------- */
+
+.cardGrid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  display: grid;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: #fff;
+  transition: box-shadow 0.15s ease;
+}
+
+.card:hover {
+  box-shadow: 0 0.6rem 1.5rem rgb(20 24 60 / 0.08);
+}
+
+.cardEditing,
+.cardEditing:hover {
+  grid-column: span 2;
+  border-color: #c9cdf8;
+  box-shadow: 0 0 0 3px rgb(57 59 231 / 0.12);
+}
+
+.cardForm {
+  padding: 1rem;
+}
+
+.cardImage {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background:
+    radial-gradient(circle at 50% 40%, #ffffff 0%, transparent 70%),
+    linear-gradient(180deg, #f1f2fa 0%, #e9ebf6 100%);
+}
+
+.cardImage img {
+  position: absolute;
+  inset: 0.85rem;
+  width: calc(100% - 1.7rem);
+  height: calc(100% - 1.7rem);
+  object-fit: contain;
+}
+
+.orderChip {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.6rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: rgb(23 26 51 / 0.72);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.cardBody {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.7rem 0.75rem 0.75rem 0.9rem;
+}
+
+.cardName {
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cardActions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* ---------- Packs ---------- */
+
+.packPreview {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.45rem;
+  border-radius: 999px;
+  background: #efefef;
+  box-shadow: inset 0 1px 3px rgb(20 24 60 / 0.08);
+}
+
+.packPill {
+  flex: 1 1 110px;
+  display: grid;
+  justify-items: center;
+  gap: 0.1rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: 0.85rem;
+}
+
+.packPill strong {
+  font-size: 1rem;
+}
+
+.packPillActive {
+  background: linear-gradient(180deg, #5a5ce9 0%, var(--indigo) 100%);
+  color: #fff;
+  box-shadow: 0 0.5rem 1rem rgb(57 59 231 / 0.3);
+}
+
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-height: 3.5rem;
+  padding: 0.5rem 0.6rem 0.5rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+  background: #fff;
+}
+
+.rowEditing {
+  display: block;
+  padding: 1rem;
+  border-color: #c9cdf8;
+  box-shadow: 0 0 0 3px rgb(57 59 231 / 0.12);
+}
+
+.orderBadge {
+  display: grid;
+  place-items: center;
+  min-width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.6rem;
+  background: #f0f1ff;
+  color: var(--indigo);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.rowName {
+  flex: 1;
+  min-width: 0;
+  font-weight: 700;
+}
+
+.saveBadge {
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: #e6fbe2;
+  color: #1d6b2a;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ---------- Login ---------- */
+
+.loginPage {
+  min-height: 100svh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1.75rem;
+  padding: 1.5rem;
+  background:
+    radial-gradient(70% 60% at 50% 0%, rgb(120 125 255 / 0.45) 0%, transparent 70%),
+    linear-gradient(180deg, #393be7 0%, #2224a8 100%);
+  color: #171a33;
+}
+
+.loginLogo {
+  width: auto;
+  height: 3rem;
+}
+
+.loginCard {
+  width: min(380px, calc(100vw - 3rem));
+  display: grid;
+  gap: 1rem;
+  padding: 1.75rem;
+  border-radius: 1.25rem;
+  background: #fff;
+  box-shadow: 0 1.5rem 3rem rgb(10 12 80 / 0.35);
+}
+
+.loginTitle {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.loginHint {
+  margin: 0.3rem 0 0;
+  color: #646a82;
+  font-size: 0.875rem;
+}
+
+.loginCard .field input {
+  height: 2.75rem;
+  padding: 0 0.85rem;
+  border: 1px solid #cfd3e3;
+  border-radius: 0.65rem;
+  font: inherit;
+}
+
+.loginCard .field input:focus-visible {
+  outline: none;
+  border-color: #393be7;
+  box-shadow: 0 0 0 3px rgb(57 59 231 / 0.18);
+}
+
+.loginCard .primary {
+  background: #393be7;
+  color: #fff;
+}
+
+/* ---------- Small screens: the sidebar becomes a top bar ---------- */
+
+@media (max-width: 860px) {
+  .shell {
+    grid-template-columns: minmax(0, 1fr);
+    background: var(--canvas);
+  }
+
+  .sidebar {
+    z-index: 10;
+    height: auto;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    padding: 0.85rem 1rem;
+  }
+
+  .brand {
+    padding: 0;
+  }
+
+  .brandLogo {
+    height: 1.75rem;
+  }
+
+  .navHeading {
+    display: none;
+  }
+
+  .nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: flex;
+    gap: 0.35rem;
+    overflow-x: auto;
+  }
+
+  .nav .navItem {
+    width: auto;
+    min-height: 2.4rem;
+    flex-shrink: 0;
+  }
+
+  .sidebarFooter {
+    grid-column: 2;
+    grid-row: 1;
+    display: flex;
+    justify-content: flex-end;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .sidebarFooter .navItem {
+    width: auto;
+    min-height: 2.25rem;
+    padding: 0 0.6rem;
+  }
+
+  .main {
+    padding-top: 1.5rem;
+  }
+
+  .addForm {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow: visible;
+  }
+
+  .nav .navItem {
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0 0.4rem;
+  }
+
+  .nav .navIcon {
+    display: none;
+  }
+
+  .nav .navLabel {
+    flex: none;
+  }
+
+  .sidebarFooter .navLabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .cardGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .cardEditing,
+  .cardEditing:hover {
+    grid-column: 1 / -1;
+  }
+
+  .addFields > .field,
+  .addFields > .primary,
+  .packForm > .field,
+  .packForm > .primary {
+    flex: 1 1 100%;
+  }
+
+  .row {
+    flex-wrap: wrap;
+  }
+}
