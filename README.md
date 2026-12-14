@@ -10,7 +10,7 @@ Marketing site for Whiff custom photo air fresheners.
 Text, links and review content live in `components/storefront/whiff/content.ts`. Images are in
 `assets/landing` and `assets/customize`. The shared header and footer are `components/SiteHeader.tsx`
 and `components/Footer.tsx`.
-
+ 
 ## Stack
 
 Next.js 16, React 19, TypeScript, Tailwind 4. Drizzle/PostgreSQL (Neon) and ImageKit are configured,
